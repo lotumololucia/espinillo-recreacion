@@ -168,7 +168,8 @@ body{overflow-x:clip}
 
 
 
-/* ---- PORTADA RESPONSIVE A PANTALLA COMPLETA ---- */
+
+/* ---- PORTADA: DISEÑO AJUSTADO Y RESPONSIVE ---- */
 
 .hero {
   height: calc(100vh - var(--nav) - env(safe-area-inset-top, 0px));
@@ -179,17 +180,21 @@ body{overflow-x:clip}
   text-align: center;
 }
 
-/* Distribución de todos los elementos */
+/* Sacar los semicírculos celestes superiores */
+.hero .ola {
+  display: none;
+}
+
+/* Distribución general */
 .hero>.in.hero-contenido {
-  height: calc(100% - 26px);
+  height: 100%;
   min-height: 0;
-  padding-top: 8px;
-  padding-bottom: 48px;
+  padding: 12px 18px 42px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
+  gap: 2px;
 }
 
 /* Temporada */
@@ -199,35 +204,36 @@ body{overflow-x:clip}
   color: var(--verde);
   border: 2px solid #f2df9b;
   border-radius: 50px;
-  padding: 5px 16px;
-  font-size: clamp(.75rem, 2.5vw, .95rem);
+  padding: 6px 20px;
+  font-size: clamp(.8rem, 2.8vw, 1rem);
   font-weight: 900;
   letter-spacing: .4px;
   margin: 0;
   flex-shrink: 0;
 }
 
-/* Título */
+/* Título: aprovecha mucho más el ancho */
 .hero h1 {
   width: 100%;
   margin: 0;
   transform: none;
-  min-height: 0;
   flex: 0 1 auto;
+  min-height: 0;
 }
 
 .hero h1 img {
   display: block;
-  width: min(85%, 390px);
-  max-height: 18svh;
+  width: 100%;
+  max-width: 520px;
+  max-height: 25svh;
   object-fit: contain;
   margin: auto;
 }
 
-/* Mascota */
+/* Mascota más grande y más cerca del título */
 .hero .grande {
-  width: min(43vw, 180px);
-  max-height: 24svh;
+  width: min(52vw, 220px);
+  max-height: 28svh;
   aspect-ratio: 345 / 363;
   min-height: 0;
   flex: 0 1 auto;
@@ -250,13 +256,13 @@ body{overflow-x:clip}
   animation: hola .9s ease-in-out infinite;
 }
 
-/* Descripción */
+/* Textos */
 .descripcion-hero {
   text-align: center;
   color: #155b3b;
-  font-size: clamp(.82rem, 3.2vw, 1.05rem);
+  font-size: clamp(.85rem, 3.4vw, 1.1rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   margin: 0;
   flex-shrink: 0;
 }
@@ -269,44 +275,43 @@ body{overflow-x:clip}
 .hero #cta {
   display: inline-block;
   text-align: center;
-  padding: 13px 26px;
-  font-size: clamp(.95rem, 3.5vw, 1.15rem);
+  padding: 13px 28px;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
   border-radius: 50px;
   flex-shrink: 0;
   animation: llama 1.5s ease-in-out infinite;
+  margin-bottom: 0;
 }
 
-/* Indicador inferior */
+/* Deslizá para ver más: cerca del botón */
 .hero .baja {
   position: absolute;
+  bottom: 9px;
   left: 0;
   right: 0;
-  bottom: 12px;
   margin: 0;
-  font-size: .82rem;
+  font-size: .8rem;
   text-align: center;
 }
 
-/* Pantallas de poca altura */
+/* Celulares pequeños o de poca altura */
 @media (max-height: 700px) {
   .hero>.in.hero-contenido {
-    padding-top: 4px;
-    padding-bottom: 42px;
-    gap: 2px;
-  }
-
-  .temporada {
-    font-size: .78rem;
-    padding: 4px 13px;
+    padding-top: 5px;
+    padding-bottom: 35px;
   }
 
   .hero h1 img {
-    max-height: 15svh;
+    max-height: 21svh;
   }
 
   .hero .grande {
-    width: min(36vw, 145px);
-    max-height: 19svh;
+    width: min(46vw, 175px);
+    max-height: 23svh;
+  }
+
+  .temporada {
+    padding: 4px 14px;
   }
 
   .descripcion-hero {
@@ -314,30 +319,32 @@ body{overflow-x:clip}
   }
 
   .hero #cta {
-    padding: 10px 22px;
+    padding: 10px 23px;
   }
 }
 
-/* Tablets y pantallas anchas */
+/* Tablets */
 @media (min-width: 600px) {
   .hero>.in.hero-contenido {
-    max-width: 560px;
+    max-width: 650px;
     margin: auto;
   }
 
   .hero h1 img {
-    max-width: 390px;
+    max-width: 520px;
+    max-height: 27svh;
   }
 
   .hero .grande {
-    width: 190px;
-    max-height: 25svh;
+    width: 220px;
+    max-height: 29svh;
   }
 }
 
-/* Fondo de olas más suave */
+/* Olas del fondo: suaves y difuminadas */
 .hero::before {
-  opacity: .22;
-  filter: blur(.7px);
+  opacity: .18;
+  filter: blur(1px);
 }
+
 
