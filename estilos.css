@@ -348,3 +348,93 @@ body{overflow-x:clip}
 }
 
 
+/* ---- FOTOS DEL EQUIPO ---- */
+.equipo .p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.equipo .p img {
+  display: block;
+  width: 145px;
+  height: 145px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 50%;
+  border: 5px solid var(--blanco);
+  box-shadow: 0 3px 10px #06214a25;
+  margin-bottom: 8px;
+}
+
+/* ---- AJUSTES INDIVIDUALES DE LAS FOTOS ---- */
+
+/* ---- AJUSTES INDIVIDUALES DE LAS FOTOS ---- */
+
+.foto-juli {
+  object-position: 50% 35%;
+  transform: scale(1.15) translate(4.3%, -1%);
+}
+
+.foto-agos {
+  object-position: 50% 35%;
+  transform: scale(1.15) translate(0%, -3%);
+}
+
+.foto-mari {
+  object-position: 50% 35%;
+  transform: scale(1.30) translate(0%, -9%);
+}
+
+.foto-ale {
+  object-position: 50% 35%;
+  transform: scale(1.15) translate(0%, 0%);
+}
+
+.foto-lucas {
+  object-position: 50% 35%;
+  transform: scale(1.15) translate(0%, -9%);
+}
+
+/* ---- DISTRIBUCIÓN DEL EQUIPO ---- */
+.equipo {
+  width: 100%;
+  gap: 22px;
+}
+
+.equipo .fila {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+}
+
+.equipo .p {
+  flex: 0 1 145px;
+  text-align: center;
+}
+
+.equipo .foto-marco {
+  width: 125px;
+  height: 125px;
+  max-width: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid var(--blanco);
+  box-shadow: 0 3px 10px #06214a25;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.equipo .foto-marco img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+}
