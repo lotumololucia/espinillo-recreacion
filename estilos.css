@@ -167,37 +167,44 @@ body{overflow-x:clip}
 @keyframes sube{to{transform:translateY(8px)}}
 
 
-/* ---- NUEVA PORTADA: ESCUELA DE VERANO ---- */
+
+/* ---- PORTADA RESPONSIVE A PANTALLA COMPLETA ---- */
 
 .hero {
-  text-align: center;
+  height: calc(100vh - var(--nav) - env(safe-area-inset-top, 0px));
+  height: calc(100svh - var(--nav) - env(safe-area-inset-top, 0px));
+  min-height: 0;
+  position: relative;
   overflow: hidden;
+  text-align: center;
 }
 
-/* Distribución vertical y centrada */
+/* Distribución de todos los elementos */
 .hero>.in.hero-contenido {
+  height: calc(100% - 26px);
+  min-height: 0;
+  padding-top: 8px;
+  padding-bottom: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0;
-  min-height: calc(100svh - var(--nav) - env(safe-area-inset-top, 0px) - 26px);
-  padding-top: 20px;
-  padding-bottom: 65px;
+  justify-content: space-between;
+  gap: 4px;
 }
 
-/* Etiqueta de temporada */
+/* Temporada */
 .temporada {
   display: inline-block;
   background: #fff2bd;
   color: var(--verde);
   border: 2px solid #f2df9b;
   border-radius: 50px;
-  padding: 6px 20px;
-  font-size: .95rem;
+  padding: 5px 16px;
+  font-size: clamp(.75rem, 2.5vw, .95rem);
   font-weight: 900;
   letter-spacing: .4px;
-  margin-bottom: 20px;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 /* Título */
@@ -205,22 +212,27 @@ body{overflow-x:clip}
   width: 100%;
   margin: 0;
   transform: none;
+  min-height: 0;
+  flex: 0 1 auto;
 }
 
 .hero h1 img {
   display: block;
-  width: 100%;
-  max-width: 440px;
+  width: min(85%, 390px);
+  max-height: 18svh;
+  object-fit: contain;
   margin: auto;
 }
 
-/* Mascota centrada */
+/* Mascota */
 .hero .grande {
-  width: min(65%, 245px);
+  width: min(43vw, 180px);
+  max-height: 24svh;
   aspect-ratio: 345 / 363;
-  margin: 12px auto 8px;
+  min-height: 0;
+  flex: 0 1 auto;
+  margin: 0 auto;
   position: relative;
-  flex-shrink: 0;
   animation: flota 2.4s ease-in-out infinite;
 }
 
@@ -238,66 +250,94 @@ body{overflow-x:clip}
   animation: hola .9s ease-in-out infinite;
 }
 
-/* Textos debajo de la mascota */
+/* Descripción */
 .descripcion-hero {
   text-align: center;
   color: #155b3b;
-  font-size: 1.05rem;
+  font-size: clamp(.82rem, 3.2vw, 1.05rem);
   font-weight: 700;
-  line-height: 1.5;
-  margin: 8px 0 20px;
+  line-height: 1.4;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .descripcion-hero p {
   margin: 2px 0;
 }
 
-/* Botón de inscripción */
+/* Botón */
 .hero #cta {
   display: inline-block;
   text-align: center;
-  padding: 15px 30px;
-  font-size: 1.15rem;
+  padding: 13px 26px;
+  font-size: clamp(.95rem, 3.5vw, 1.15rem);
   border-radius: 50px;
+  flex-shrink: 0;
   animation: llama 1.5s ease-in-out infinite;
 }
 
-/* Indicador para deslizar */
+/* Indicador inferior */
 .hero .baja {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 16px;
+  bottom: 12px;
   margin: 0;
+  font-size: .82rem;
   text-align: center;
 }
 
-/* Olas más suaves y difuminadas */
+/* Pantallas de poca altura */
+@media (max-height: 700px) {
+  .hero>.in.hero-contenido {
+    padding-top: 4px;
+    padding-bottom: 42px;
+    gap: 2px;
+  }
+
+  .temporada {
+    font-size: .78rem;
+    padding: 4px 13px;
+  }
+
+  .hero h1 img {
+    max-height: 15svh;
+  }
+
+  .hero .grande {
+    width: min(36vw, 145px);
+    max-height: 19svh;
+  }
+
+  .descripcion-hero {
+    font-size: .85rem;
+  }
+
+  .hero #cta {
+    padding: 10px 22px;
+  }
+}
+
+/* Tablets y pantallas anchas */
+@media (min-width: 600px) {
+  .hero>.in.hero-contenido {
+    max-width: 560px;
+    margin: auto;
+  }
+
+  .hero h1 img {
+    max-width: 390px;
+  }
+
+  .hero .grande {
+    width: 190px;
+    max-height: 25svh;
+  }
+}
+
+/* Fondo de olas más suave */
 .hero::before {
   opacity: .22;
   filter: blur(.7px);
 }
 
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 380px) {
-  .temporada {
-    font-size: .85rem;
-    padding: 5px 16px;
-    margin-bottom: 14px;
-  }
-
-  .hero .grande {
-    width: 58%;
-    margin-top: 8px;
-  }
-
-  .descripcion-hero {
-    font-size: .95rem;
-    margin-bottom: 14px;
-  }
-
-  .hero #cta {
-    font-size: 1.05rem;
-    padding: 13px 24px;
-  }
-}
