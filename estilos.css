@@ -165,3 +165,139 @@ body{overflow-x:clip}
  animation:olas 9s linear infinite,sube 5s ease-in-out infinite alternate}
 @keyframes olas{to{translate:56px 0}}
 @keyframes sube{to{transform:translateY(8px)}}
+
+
+/* ---- NUEVA PORTADA: ESCUELA DE VERANO ---- */
+
+.hero {
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Distribución vertical y centrada */
+.hero>.in.hero-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: calc(100svh - var(--nav) - env(safe-area-inset-top, 0px) - 26px);
+  padding-top: 20px;
+  padding-bottom: 65px;
+}
+
+/* Etiqueta de temporada */
+.temporada {
+  display: inline-block;
+  background: #fff2bd;
+  color: var(--verde);
+  border: 2px solid #f2df9b;
+  border-radius: 50px;
+  padding: 6px 20px;
+  font-size: .95rem;
+  font-weight: 900;
+  letter-spacing: .4px;
+  margin-bottom: 20px;
+}
+
+/* Título */
+.hero h1 {
+  width: 100%;
+  margin: 0;
+  transform: none;
+}
+
+.hero h1 img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+/* Mascota centrada */
+.hero .grande {
+  width: min(65%, 245px);
+  aspect-ratio: 345 / 363;
+  margin: 12px auto 8px;
+  position: relative;
+  flex-shrink: 0;
+  animation: flota 2.4s ease-in-out infinite;
+}
+
+.hero .grande img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Brazo saludando */
+.hero .grande .brazo {
+  transform-origin: 68% 47%;
+  animation: hola .9s ease-in-out infinite;
+}
+
+/* Textos debajo de la mascota */
+.descripcion-hero {
+  text-align: center;
+  color: #155b3b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 8px 0 20px;
+}
+
+.descripcion-hero p {
+  margin: 2px 0;
+}
+
+/* Botón de inscripción */
+.hero #cta {
+  display: inline-block;
+  text-align: center;
+  padding: 15px 30px;
+  font-size: 1.15rem;
+  border-radius: 50px;
+  animation: llama 1.5s ease-in-out infinite;
+}
+
+/* Indicador para deslizar */
+.hero .baja {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  margin: 0;
+  text-align: center;
+}
+
+/* Olas más suaves y difuminadas */
+.hero::before {
+  opacity: .22;
+  filter: blur(.7px);
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 380px) {
+  .temporada {
+    font-size: .85rem;
+    padding: 5px 16px;
+    margin-bottom: 14px;
+  }
+
+  .hero .grande {
+    width: 58%;
+    margin-top: 8px;
+  }
+
+  .descripcion-hero {
+    font-size: .95rem;
+    margin-bottom: 14px;
+  }
+
+  .hero #cta {
+    font-size: 1.05rem;
+    padding: 13px 24px;
+  }
+}
